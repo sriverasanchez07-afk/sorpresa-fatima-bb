@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💖 Te amo, Fátima 💖</title>
+
+<style>
+/* Fondo de estrellas */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1b1f3b, #000);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.stars, .stars2 {
+    position: fixed;
+    top: 0; left: 0;
+    width: 200%;
+    height: 200%;
+    background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><circle cx='10' cy='10' r='1' fill='white'/><circle cx='60' cy='40' r='1' fill='white'/><circle cx='120' cy='80' r='1' fill='white'/><circle cx='180' cy='30' r='1' fill='white'/><circle cx='30' cy='150' r='1' fill='white'/></svg>") repeat;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.7;
+}
+.stars2 {
+    animation-duration: 120s;
+    opacity: 0.4;
+}
+
+@keyframes moveStars {
+    from {transform: translate(0,0);}
+    to {transform: translate(-50%, -50%);}
+}
+
+/* Tarjeta */
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(0,0,0,0.35);
+}
+
+/* Botón */
+button {
+    background: white;
+    color: #ff4d6d;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* Mensaje */
+.message {
+    display: none;
+    font-size: 1.9em;
+    margin-top: 20px;
+}
+
+/* Corazón */
+.big-heart {
+    font-size: 6.5em;
+    margin: 15px 0;
+    animation: beat 0.6s infinite, shake 0.15s infinite;
+}
+
+@keyframes beat {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.5);}
+    100% {transform: scale(1);}
+}
+@keyframes shake {
+    0% {transform: translate(0,0);}
+    25% {transform: translate(2px,-2px);}
+    50% {transform: translate(-2px,2px);}
+    75% {transform: translate(2px,2px);}
+    100% {transform: translate(0,0);}
+}
+
+/* Corazones cayendo */
+.heart-fall {
+    position: absolute;
+    top: -5vh;
+    font-size: 22px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+@keyframes fall {
+    from {transform: translateY(-10vh); opacity: 1;}
+    to {transform: translateY(110vh); opacity: 0;}
+}
+
+iframe {
+    margin-top: 20px;
+    border-radius: 15px;
+}
+.signature {
+    margin-top: 15px;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+<div class="stars2"></div>
+
+<div class="container">
+    <div class="card">
+        <button onclick="startSurprise()">💌 Abre tu sorpresa 💌</button>
+
+        <div class="message" id="msg">
+            <div id="text1"></div>
+            <div class="big-heart">❤️</div>
+            <div id="text2"></div>
+
+            <!-- El amor del bueno - Calibre 50 -->
+            <iframe width="300" height="170"
+            src="https://www.youtube.com/embed/0G2iXvKzW9E?autoplay=1"
+            allow="autoplay; encrypted-media"
+            allowfullscreen></iframe>
+
+            <div class="signature">Atentamente, Saúl</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const text1 = "Te amo, Fátima";
+const text2 = "Eres mi persona favorita";
+let i = 0, j = 0;
+
+function startSurprise() {
+    document.getElementById("msg").style.display = "block";
+    typeText1();
+    createHearts();
+}
+
+function typeText1() {
+    if (i < text1.length) {
+        document.getElementById("text1").innerHTML += text1.charAt(i);
+        i++;
+        setTimeout(typeText1, 120);
+    } else {
+        setTimeout(typeText2, 400);
+    }
+}
+
+function typeText2() {
+    if (j < text2.length) {
+        document.getElementById("text2").innerHTML += text2.charAt(j);
+        j++;
+        setTimeout(typeText2, 120);
+    }
+}
+
+// Corazones cayendo
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart-fall";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+</script>
+</body>
+</html>
